@@ -24,7 +24,7 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-dark">
                     <tr>
-                        <th style="width: 70px;" class="text-center">Foto</th>
+                        <th style="width: 115px;" class="text-center">Foto</th>
                         <th>Código</th>
                         <th>Descrição</th>
                         <th>Tipo</th>
@@ -39,14 +39,23 @@
                         <tr>
                             <td class="text-center">
                                 @if($material->imagem)
-                                    <img src="{{ asset('storage/' . $material->imagem) }}"
-                                         alt="{{ $material->codigo }}"
-                                         class="rounded border"
-                                         style="width: 48px; height: 48px; object-fit: cover;">
+                                    <button type="button"
+                                            class="btn p-0 border rounded bg-white shadow-sm"
+                                            style="width: 96px; height: 60px;"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalAmpliarFoto"
+                                            data-titulo="{{ $material->codigo }} — {{ $material->descricao }}"
+                                            data-img="{{ asset('storage/' . $material->imagem) }}"
+                                            onclick="document.getElementById('modalAmpliarFotoTitulo').textContent = this.dataset.titulo; document.getElementById('modalAmpliarFotoImg').src = this.dataset.img;"
+                                            title="Clique para ampliar o desenho técnico">
+                                        <img src="{{ asset('storage/' . $material->imagem) }}"
+                                             alt="{{ $material->codigo }}"
+                                             style="width: 100%; height: 100%; object-fit: contain; padding: 3px;">
+                                    </button>
                                 @else
                                     <div class="bg-light border rounded d-inline-flex align-items-center justify-content-center text-muted"
-                                         style="width: 48px; height: 48px;">
-                                        <i class="bi bi-image"></i>
+                                         style="width: 96px; height: 60px;">
+                                        <i class="bi bi-image fs-5"></i>
                                     </div>
                                 @endif
                             </td>
@@ -89,6 +98,21 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Ampliar Desenho Técnico -->
+<div class="modal fade" id="modalAmpliarFoto" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold text-dark" id="modalAmpliarFotoTitulo">Desenho Técnico</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body text-center bg-white p-4">
+                <img id="modalAmpliarFotoImg" src="" alt="Desenho Técnico" class="img-fluid" style="max-height: 70vh; object-fit: contain;">
+            </div>
         </div>
     </div>
 </div>
