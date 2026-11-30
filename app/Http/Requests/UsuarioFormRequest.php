@@ -6,12 +6,10 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UsuarioFormRequest extends FormRequest
 {
-    /**
-     * Determine se o usuário está autorizado a fazer esta requisição.
-     */
+
     public function authorize(): bool
     {
-        return true; // A autorização de quem pode criar usuários será feita por rotas protegidas depois
+        return true;
     }
 
     /**
@@ -24,16 +22,13 @@ class UsuarioFormRequest extends FormRequest
     return [
         'nome'          => ['required', 'string', 'max:100'],
         'login_email'   => ['required', 'email', 'max:100', 'unique:usuarios,login_email'],
-        // Validamos 'senha' e exigimos 'confirmed' para conferir com 'senha_confirmation'
         'senha'         => ['required', 'string', 'min:6', 'max:32', 'confirmed'],
         'cargo'         => ['required', 'in:ADM,PROD'],
         'status_ativo'  => ['nullable', 'boolean'],
     ];
 }
 
-    /**
-     * Mensagens de erro personalizadas.
-     */
+
     public function messages(): array
 {
     return [

@@ -11,18 +11,14 @@ use App\Http\Controllers\TipologiaController;
 use App\Http\Controllers\OrcamentoController;
 use App\Http\Controllers\ItemProjetoController;
 
-// =========================================================================
-// ROTAS PÚBLICAS (Descomentar telas GET na Fase 2)
-// =========================================================================
+
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::get('/usuarios/create', [UsuarioController::class, 'create']);
 Route::post('/usuarios', [UsuarioController::class, 'store']);
 
-// =========================================================================
-// ROTAS DO SISTEMA (Envolver com middleware(['auth']) na Fase 2)
-// =========================================================================
+
 Route::middleware(['auth'])->group(function () {
 
     Route::get('/', function () {

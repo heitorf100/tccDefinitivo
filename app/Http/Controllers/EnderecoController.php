@@ -14,7 +14,6 @@ class EnderecoController extends Controller
 
         Endereco::create($dados);
 
-        // Alterado para redirect()->to para blindar o redirecionamento no Codespaces
         return redirect()->to("/clientes/{$clienteId}")->with('sucesso', 'Endereço cadastrado com sucesso!');
     }
 
@@ -23,7 +22,6 @@ class EnderecoController extends Controller
         $endereco = Endereco::findOrFail($id);
         $endereco->delete();
 
-        // Usar o back()->with garante que ele retorna exatamente para a página de onde veio, mantendo o túnel do Codespaces estável
         return back()->with('sucesso', 'Endereço excluído com sucesso!');
     }
 }

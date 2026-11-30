@@ -10,14 +10,10 @@ class Contato extends Model
 {
     use HasFactory;
 
-    /**
-     * Define o nome da tabela explicitamente.
-     */
+
     protected $table = 'contatos';
 
-    /**
-     * Proteção contra Mass Assignment.
-     */
+
     protected $fillable = [
         'cliente_id',
         'tipo_contato',
@@ -25,14 +21,8 @@ class Contato extends Model
         'descricao',
     ];
 
-    /* 
-     * ==================================================================
-     * RELACIONAMENTOS
-     * ==================================================================
-     */
 
     /**
-     * Um contato sempre pertence a um Cliente.
      * 
      * @return BelongsTo
      */

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Esquadrimax - Gestão de Esquadrias</title>
     
-    <!-- CSS do Bootstrap 5 (Via CDN) -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- Ícones do Bootstrap (Via CDN) -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     
     <style>
@@ -18,7 +18,7 @@
 </head>
 <body>
 
-    <!-- Menu Superior (Navbar) -->
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold text-white" href="/">
@@ -68,17 +68,17 @@
         </div>
     </nav>
 
-    <!-- Área de Conteúdo Dinâmico -->
+
     <main class="container">
         @yield('conteudo')
     </main>
 
-    <!-- Rodapé -->
+
     <footer class="text-center text-muted py-4 mt-4">
         <small>&copy; 2026 Esquadrimax - Sistema de Gestão e Controle de Esquadrias e Alumínio. Todos os direitos reservados.</small>
     </footer>
 
-    <!-- Scripts do Bootstrap -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
 </body>

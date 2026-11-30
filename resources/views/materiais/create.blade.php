@@ -11,7 +11,7 @@
 <div class="card shadow-sm border-0">
     <div class="card-body p-4">
         <form action="/materiais" method="POST" enctype="multipart/form-data">
-            @csrf <!-- Token de segurança obrigatório do Laravel -->
+            @csrf
 
             <h5 class="text-muted mb-3 border-bottom pb-2">Informações Básicas</h5>
             <div class="row mb-3">

@@ -14,9 +14,6 @@ class EnderecoFormRequest extends FormRequest
         return true;
     }
 
-    /**
-     * Regras de validação que se aplicam à requisição.
-     */
     public function rules(): array
     {
         return [
@@ -24,20 +21,13 @@ class EnderecoFormRequest extends FormRequest
             'numero'        => ['required', 'string', 'max:10'],
             'bairro'        => ['required', 'string', 'max:100'],
             'cidade'        => ['required', 'string', 'max:100'],
-            
-            // 'alpha' garante que sejam apenas letras (bloqueia números como "11" no lugar da UF)
             'estado'        => ['required', 'string', 'size:2', 'alpha'], 
-            
-            // 'regex' valida o formato padrão de CEP brasileiro (ex: 87501-000 ou 87501000)
             'cep'           => ['required', 'string', 'regex:/^\d{5}-?\d{3}$/'], 
-            
             'tipo_endereco' => ['required', 'in:Residencial,Comercial,Obra'],
         ];
     }
 
-    /**
-     * Mensagens de erro personalizadas em Português para uma melhor UX.
-     */
+    
     public function messages(): array
     {
         return [

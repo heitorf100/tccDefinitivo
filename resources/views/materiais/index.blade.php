@@ -102,7 +102,7 @@
     </div>
 </div>
 
-<!-- Modal para Ampliar Desenho Técnico -->
+
 <div class="modal fade" id="modalAmpliarFoto" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow">

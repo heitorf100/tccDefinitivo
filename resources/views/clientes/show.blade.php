@@ -13,7 +13,7 @@
     </a>
 </div>
 
-<!-- Alertas de Sucesso / Erro -->
+
 @if(session('sucesso'))
     <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert">
         <i class="bi bi-check-circle-fill me-2"></i> {{ session('sucesso') }}
@@ -22,7 +22,7 @@
 @endif
 
 <div class="row g-4">
-    <!-- Informações Básicas -->
+
     <div class="col-md-4">
         <div class="card shadow-sm border-0 rounded-4 p-4 h-100">
             <h5 class="fw-bold text-dark mb-3"><i class="bi bi-info-circle text-primary"></i> Dados Cadastrais</h5>
@@ -31,7 +31,7 @@
         </div>
     </div>
 
-    <!-- Seção de Endereços de Obras / Faturamento -->
+
     <div class="col-md-8">
         <div class="card shadow-sm border-0 rounded-4 p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -80,7 +80,7 @@
         </div>
     </div>
 
-    <!-- Seção de Contatos -->
+
     <div class="col-md-12">
         <div class="card shadow-sm border-0 rounded-4 p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -134,7 +134,7 @@
     </div>
 </div>
 
-<!-- Modal Adicionar Endereço -->
+
 <div class="modal fade" id="modalNovoEndereco" tabindex="-1" aria-labelledby="modalNovoEnderecoLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content border-0 shadow">
@@ -191,7 +191,7 @@
     </div>
 </div>
 
-<!-- Modal Adicionar Contato -->
+
 <div class="modal fade" id="modalNovoContato" tabindex="-1" aria-labelledby="modalNovoContatoLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content border-0 shadow">

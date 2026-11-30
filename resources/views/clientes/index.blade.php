@@ -4,13 +4,13 @@
 <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
     <h2 class="fw-bold text-dark"><i class="bi bi-people text-warning"></i> Carteira de Clientes</h2>
     
-    <!-- Botão que abre o modal de cadastro -->
+
     <button type="button" class="btn btn-warning fw-semibold text-dark shadow-sm" data-bs-toggle="modal" data-bs-target="#modalNovoCliente">
         <i class="bi bi-plus-lg"></i> Novo Cliente
     </button>
 </div>
 
-<!-- Alerta de Sucesso -->
+
 @if(session('sucesso'))
     <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert">
         <i class="bi bi-check-circle-fill me-2"></i> {{ session('sucesso') }}
@@ -18,7 +18,7 @@
     </div>
 @endif
 
-<!-- Alerta de Erros de Validação (CPF Inválido / Duplicado) -->
+
 @if($errors->any())
     <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0" role="alert">
         <i class="bi bi-exclamation-triangle-fill me-2"></i> <strong>Atenção!</strong> Verifique os dados informados:
@@ -33,7 +33,7 @@
 
 
 
-<!-- Tabela de Clientes -->
+
 <div class="card shadow-sm border-0 rounded-4">
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -47,7 +47,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- O Blade faz um loop (forelse) para desenhar uma linha para cada cliente -->
+
                     @forelse($clientes as $cliente)
                         <tr class="border-bottom">
                             <td class="ps-4 fw-medium">{{ $cliente->nome_razao }}</td>
@@ -58,17 +58,16 @@
                                 </span>
                             </td>
                             <td class="pe-4 text-end">
-                                <!-- Botão para Visualizar o Perfil Completo -->
+
                                 <a href="/clientes/{{ $cliente->id }}" class="btn btn-sm btn-outline-primary rounded-pill me-1" title="Ver Perfil, Endereços e Contatos">
                                     <i class="bi bi-eye"></i>
                                 </a>
                                 
-                                <!-- Botão de Editar -->
+
                                 <a href="/clientes/{{ $cliente->id }}/edit" class="btn btn-sm btn-outline-secondary rounded-pill me-1" title="Editar">
                                     <i class="bi bi-pencil"></i>
                                 </a>
 
-                                <!-- Formulário de Exclusão (Método DELETE) -->
                                 <form action="/clientes/{{ $cliente->id }}" method="POST" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este cliente e todos os seus vínculos?');">
                                     @csrf
                                     @method('DELETE')
@@ -79,7 +78,7 @@
                             </td>
                         </tr>
                     @empty
-                        <!-- Mensagem exibida caso o banco de dados esteja vazio -->
+
                         <tr>
                             <td colspan="4" class="text-center text-muted py-5">
                                 <i class="bi bi-inbox fs-1 d-block mb-2"></i>
@@ -93,7 +92,7 @@
     </div>
 </div>
 
-<!-- Modal Novo Cliente -->
+
 <div class="modal fade" id="modalNovoCliente" tabindex="-1" aria-labelledby="modalNovoClienteLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content border-0 shadow">
@@ -104,7 +103,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
             </div>
             
-            <!-- O formulário aponta para a rota POST /clientes e usa o @csrf para segurança -->
+
             <form action="/clientes" method="POST">
                 @csrf
                 <div class="modal-body p-4">
@@ -137,12 +136,12 @@
     </div>
 </div>
 
-<!-- Script para Máscaras de Input -->
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const cpfCnpjInput = document.querySelector('input[name="cpf_cnpj"]');
 
-        // Máscara para CPF e CNPJ (dinâmica)
+
         cpfCnpjInput.addEventListener('input', function(e) {
             let v = e.target.value.replace(/\D/g, ""); // Remove tudo o que não é dígito
 
@@ -156,7 +155,7 @@
                 v = v.replace(/\.(\d{3})(\d)/, ".$1/$2");
                 v = v.replace(/(\d{4})(\d)/, "$1-$2");
             }
-            // Limita a 18 caracteres (tamanho máximo de um CNPJ formatado)
+
             e.target.value = v.substring(0, 18);
         });
     });

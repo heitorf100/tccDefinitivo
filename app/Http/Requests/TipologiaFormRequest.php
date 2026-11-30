@@ -7,20 +7,15 @@ use Illuminate\Validation\Rule;
 
 class TipologiaFormRequest extends FormRequest
 {
-    /**
-     * Determina se o usuário tem permissão para fazer essa requisição.
-     */
+
     public function authorize(): bool
     {
         return true; // Liberado por enquanto. Futuramente, protegeremos a rota para aceitar apenas perfil 'ADM'.
     }
 
-    /**
-     * Regras de validação que serão aplicadas.
-     */
+
     public function rules(): array
     {
-        // Captura o ID da URL caso o usuário esteja editando um modelo já existente
         $tipologiaId = $this->route('id'); 
 
         return [
@@ -28,7 +23,7 @@ class TipologiaFormRequest extends FormRequest
                 'required',
                 'string',
                 'max:20',
-                // Garante que o código é único, mas ignora a regra se estivermos apenas atualizando o próprio modelo
+
                 Rule::unique('tipologias', 'codigo_ref')->ignore($tipologiaId),
             ],
             'nome'       => ['required', 'string', 'max:100'],
@@ -37,9 +32,7 @@ class TipologiaFormRequest extends FormRequest
         ];
     }
 
-    /**
-     * Mensagens de erro personalizadas para o usuário.
-     */
+
     public function messages(): array
     {
         return [

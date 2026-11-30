@@ -14,17 +14,17 @@ return new class extends Migration
         Schema::create('contatos', function (Blueprint $table) {
             $table->id();
             
-            // Relacionamento Estrutural com Clientes
+
             $table->foreignId('cliente_id')
                   ->constrained('clientes')
                   ->onDelete('cascade');
             
-            // Limitando os tipos para manter o banco padronizado
+
             $table->enum('tipo_contato', ['Telefone', 'Celular', 'WhatsApp', 'Email']);
             
             $table->string('valor', 100);
             
-            // Tornamos a descrição anulável (opcional)
+
             $table->string('descricao', 50)->nullable();
             
             $table->timestamps();

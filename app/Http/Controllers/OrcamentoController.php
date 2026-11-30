@@ -8,19 +8,14 @@ use Illuminate\Http\Request;
 
 class OrcamentoController extends Controller
 {
-    /**
-     * LISTAR: Retorna todos os orçamentos cadastrados, trazendo junto os dados do cliente e da obra
-     */
+
     public function index()
     {
-        // O with() puxa os relacionamentos que definimos no Model (Eager Loading)
         $orcamentos = Orcamento::with(['cliente', 'endereco', 'itens'])->get();
         return response()->json($orcamentos, 200);
     }
 
-    /**
-     * CRIAR: Salva um novo orçamento no banco de dados
-     */
+
     public function store(OrcamentoFormRequest $request)
     {
         $orcamento = Orcamento::create($request->validated());
@@ -32,9 +27,6 @@ class OrcamentoController extends Controller
         ], 201);
     }
 
-    /**
-     * LER UM: Mostra os detalhes de um orçamento específico com seus itens e cliente
-     */
     public function show($id)
     {
         $orcamento = Orcamento::with(['cliente', 'endereco', 'itens.tipologia'])->find($id);
@@ -46,9 +38,7 @@ class OrcamentoController extends Controller
         return response()->json($orcamento, 200);
     }
 
-    /**
-     * ATUALIZAR: Modifica os dados ou o status de um orçamento existente
-     */
+
     public function update(OrcamentoFormRequest $request, $id)
     {
         $orcamento = Orcamento::find($id);
@@ -66,9 +56,7 @@ class OrcamentoController extends Controller
         ], 200);
     }
 
-    /**
-     * EXCLUIR: Remove um orçamento (os itens atrelados a ele caem em cascata)
-     */
+
     public function destroy($id)
     {
         $orcamento = Orcamento::find($id);

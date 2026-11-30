@@ -7,7 +7,7 @@
 </div>
 
 <div class="row g-4">
-    <!-- Card Orçamentos -->
+
     <div class="col-md-4">
         <div class="card shadow-sm border-0 h-100 text-center p-4">
             <div class="card-body d-flex flex-column justify-content-between">
@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <!-- Card Catálogo (Tipologias + Materiais) -->
+
     <div class="col-md-4">
         <div class="card shadow-sm border-0 h-100 text-center p-4">
             <div class="card-body d-flex flex-column justify-content-between">
@@ -38,7 +38,7 @@
         </div>
     </div>
 
-    <!-- Card Clientes -->
+
     <div class="col-md-4">
         <div class="card shadow-sm border-0 h-100 text-center p-4">
             <div class="card-body d-flex flex-column justify-content-between">

@@ -35,7 +35,7 @@
     </div>
 @endif
 
-<!-- Cabeçalho da Tipologia -->
+
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body p-4">
         <div class="row g-4 align-items-center">
@@ -62,7 +62,7 @@
     </div>
 </div>
 
-<!-- Formulário para Adicionar Material à Receita -->
+
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-header bg-dark text-white fw-bold">
         <i class="bi bi-plus-circle me-1"></i> Adicionar Insumo / Regra de Corte à Receita
@@ -129,7 +129,7 @@
     </div>
 </div>
 
-<!-- Tabela da Receita Montada -->
+
 <div class="card shadow-sm border-0">
     <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
         <span><i class="bi bi-tools me-1"></i> Composição Atual da Esquadria</span>

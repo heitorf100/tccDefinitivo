@@ -6,17 +6,13 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ContatoFormRequest extends FormRequest
 {
-    /**
-     * Determina se o utilizador está autorizado a fazer esta requisição.
-     */
+
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Regras de validação que se aplicam à requisição.
-     */
+
     public function rules(): array
     {
         return [

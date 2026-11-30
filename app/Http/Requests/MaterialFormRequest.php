@@ -11,15 +11,12 @@ class MaterialFormRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true; // Permitido para todos os utilizadores autenticados
+        return true;
     }
 
-    /**
-     * Regras de validação que se aplicam à requisição.
-     */
+
     public function rules(): array
     {
-        // Recupera o ID caso seja uma atualização, para evitar erro de código duplicado
         $materialId = $this->route('material') ? $this->route('material')->id : null;
 
         return [
@@ -35,9 +32,7 @@ class MaterialFormRequest extends FormRequest
         ];
     }
 
-    /**
-     * Mensagens de erro personalizadas.
-     */
+
     public function messages(): array
     {
         return [

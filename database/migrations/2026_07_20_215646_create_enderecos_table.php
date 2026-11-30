@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('enderecos', function (Blueprint $table) {
             $table->id();
             
-            // Relacionamento Estrutural: Chave Estrangeira (Foreign Key)
+
             $table->foreignId('cliente_id')
                   ->constrained('clientes')
                   ->onDelete('cascade');
@@ -23,10 +23,10 @@ return new class extends Migration
             $table->string('numero', 10);
             $table->string('bairro', 100);
             $table->string('cidade', 100);
-            $table->char('estado', 2); // Ex: 'SP', 'RJ', 'PR'
+            $table->char('estado', 2);
             $table->string('cep', 9);
             
-            // Defini os tipos básicos para o contexto do seu TCC
+
             $table->enum('tipo_endereco', ['Residencial', 'Comercial', 'Obra']);
             
             $table->timestamps();

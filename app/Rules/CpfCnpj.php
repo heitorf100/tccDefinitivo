@@ -28,15 +28,13 @@ class CpfCnpj implements ValidationRule
         }
     }
 
-    /**
-     * Algoritmo Matemático de Validação de CPF
-     */
+
     private function validaCPF($cpf)
     {
-        // Bloqueia CPFs com todos os números iguais (ex: 111.111.111-11)
+
         if (preg_match('/(\d)\1{10}/', $cpf)) return false;
         
-        // Cálculo dos dígitos verificadores
+
         for ($t = 9; $t < 11; $t++) {
             for ($d = 0, $c = 0; $c < $t; $c++) {
                 $d += $cpf[$c] * (($t + 1) - $c);
@@ -47,21 +45,19 @@ class CpfCnpj implements ValidationRule
         return true;
     }
 
-    /**
-     * Algoritmo Matemático de Validação de CNPJ
-     */
+
     private function validaCNPJ($cnpj)
     {
-        // Bloqueia CNPJs com todos os números iguais
+
         if (preg_match('/(\d)\1{13}/', $cnpj)) return false;
 
         $b = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
         
-        // Cálculo do primeiro dígito verificador
+
         for ($i = 0, $n = 0; $i < 12; $n += $cnpj[$i] * $b[++$i]);
         if ($cnpj[12] != ((($n %= 11) < 2) ? 0 : 11 - $n)) return false;
 
-        // Cálculo do segundo dígito verificador
+
         for ($i = 0, $n = 0; $i <= 12; $n += $cnpj[$i] * $b[$i++]);
         if ($cnpj[13] != ((($n %= 11) < 2) ? 0 : 11 - $n)) return false;
 

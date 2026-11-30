@@ -10,14 +10,10 @@ class Cliente extends Model
 {
     use HasFactory;
 
-    /**
-     * Define o nome da tabela no banco de dados explicitamente.
-     */
+
     protected $table = 'clientes';
 
-    /**
-     * Os atributos que podem ser atribuídos em massa (Mass Assignment).
-     */
+
     protected $fillable = [
         'nome_razao',
         'cpf_cnpj',
@@ -25,21 +21,14 @@ class Cliente extends Model
         'data_cadastro',
     ];
 
-    /**
-     * Os atributos que devem ser convertidos (Casts).
-     */
+
     protected $casts = [
         'data_cadastro' => 'datetime',
     ];
 
-    /* 
-     * ==================================================================
-     * RELACIONAMENTOS
-     * ==================================================================
-     */
+
 
     /**
-     * Um cliente possui muitos endereços (Endereço fiscal, de entrega ou de obras).
      * 
      * @return HasMany
      */
@@ -49,7 +38,6 @@ class Cliente extends Model
     }
 
     /**
-     * Um cliente possui muitas formas de contato cadastradas.
      * 
      * @return HasMany
      */
